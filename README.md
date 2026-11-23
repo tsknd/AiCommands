@@ -6,7 +6,7 @@
 |---|---|---|---|
 | [`commands/`](commands/) | Slash 命令(`.md`) | `~/.claude/commands/` | `/hc` 交接压缩 |
 | [`sessions/`](sessions/) | 终端命令(lss/oss) | `~/.bashrc` 或 PowerShell `$PROFILE` | 列出 / 打开历史会话(绕过面板 13 天上限) |
-| [`config/`](config/) | 个人级配置(`CLAUDE.md` 等) | `~/.claude/` | 会话压缩契约(自动压缩兜底) |
+| [`config/`](config/) | 个人级配置(`CLAUDE.md` 等) | `~/.claude/` | 会话压缩契约 + 安全红线 |
 
 ## 新机器快速安装
 
@@ -17,7 +17,7 @@ cd AiCommands
 # 1) Slash 命令
 cp commands/hc.md ~/.claude/commands/
 
-# 2) 个人级压缩契约(可选;已有 ~/.claude/CLAUDE.md 则手动追加「会话压缩契约」段,勿覆盖)
+# 2) 个人级配置(可选;已有 ~/.claude/CLAUDE.md 则手动追加「会话压缩契约」「安全红线」两段,勿覆盖)
 [ -f ~/.claude/CLAUDE.md ] || cp config/CLAUDE.md ~/.claude/CLAUDE.md
 
 # 3) 会话工具 lss/oss:按 sessions/安装指南.md 操作(bash 或 PowerShell 二选一)
@@ -28,5 +28,5 @@ cp commands/hc.md ~/.claude/commands/
 ## 各工具说明
 
 - **`/hc`** — 见 [commands/README.md](commands/README.md):智能判断是否需要压缩,需要时按 5 项生成交接摘要并落盘。
-- **会话压缩契约** — 见 [config/README.md](config/README.md):`~/.claude/CLAUDE.md` 里的契约段,给自动压缩(不经 `/hc`)兜底,引导保留交接信息。
+- **会话压缩契约 + 安全红线** — 见 [config/README.md](config/README.md):`~/.claude/CLAUDE.md` 里的两段个人指令;契约给自动压缩(不经 `/hc`)兜底,引导保留交接信息,红线是服务器/数据库操作纪律。
 - **`lss` / `oss`** — 见 [sessions/使用说明.md](sessions/使用说明.md)(日常速查)、[sessions/安装指南.md](sessions/安装指南.md)(安装与原理):列出磁盘全量历史会话、按 id 前缀一键打开,解决官方面板只显示最近约 13~30 天的痛点。
